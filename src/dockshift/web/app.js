@@ -26,6 +26,8 @@ let mode = "replay",
   expiry,
   timer;
 async function get(url) {
+  // GitHub Pages runs the same requests in a dedicated browser worker.
+  if (window.dockShiftDemo) return window.dockShiftDemo(url, mode);
   const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error((await r.json()).detail || "Service unavailable");
   return r.json();

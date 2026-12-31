@@ -1,0 +1,8 @@
+{
+  "name": "dockshift-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "highs": "1.16.1"
+  }
+}
