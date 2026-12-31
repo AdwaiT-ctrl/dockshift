@@ -30,8 +30,8 @@ function stationMap(data,active){
     svg.append(node);return node;
   };
   svg.replaceChildren();
-  for(let x=30;x<700;x+=64)draw("path",{d:"M"+x+" 0 v390",stroke:"#20433f"});
-  for(let y=34;y<390;y+=64)draw("path",{d:"M0 "+y+" h700",stroke:"#20433f"});
+  for(let x=30;x<700;x+=64)draw("path",{d:"M"+x+" 0 v390",stroke:"#92b5ac",opacity:.16});
+  for(let y=34;y<390;y+=64)draw("path",{d:"M0 "+y+" h700",stroke:"#92b5ac",opacity:.16});
   draw("text",{x:18,y:25,fill:"#a8c6bf","font-size":13},"DUBLIN   /   IE");
   draw("text",{x:659,y:25,fill:"#a8c6bf","font-size":14},"N ↑");
   draw("path",{d:"M18 365v5 h"+scale/111.2+" v-5",stroke:"#b2ccc3","stroke-width":2,fill:"none"});
@@ -63,7 +63,7 @@ function render(data){
   const {plan,stations,scores}=data;
   const names=new Map(stations.map(s=>[s.id,nameOf(s)]));
   text("coverage",stations.length+" stations · "+plan.candidates+" viable pairs");
-  text("n",plan.moves.length+" crews used");
+  text("n",plan.moves.length+(plan.moves.length===1?" crew used":" crews used"));
   text("total",plan.moves.reduce((a,m)=>a+m.bikes,0)+" bikes · "+
     fmt(plan.moves.reduce((a,m)=>a+m.km,0),2)+" km · straight-line transfers");
   const list=el("moves");list.replaceChildren();
@@ -72,7 +72,7 @@ function render(data){
     [...list.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
     text("why",m?"Transfer "+(i+1)+" · Predicted shortage reduction at pickup "+fmt(m.pickup_gain,2)+
       " and delivery "+fmt(m.delivery_gain,2)+". After "+fmt(m.cost,2)+" cost, expected net gain is "+fmt(m.net,2)+" points.":
-      "No positive-gain transfers within the selected limits.");
+      (plan.limits.crews===0?"No crews available. Increase the crew limit to assign a transfer.":"No positive-gain transfers within the selected limits."));
     stationMap(data,i);
   };
   plan.moves.forEach((m,i)=>{
@@ -109,7 +109,7 @@ async function solve(){
     if(gen!==sequence)return;
     if(data.run_id!==report.run_id)return load();
     text("status","");
-    text("subtitle",label(data.tick)+" UTC · 60-minute forecast · "+(mode==="live"?"Live snapshot":"Recorded shift"));
+    text("subtitle",label(data.tick)+" UTC · 60-minute forecast · "+(mode==="live"?"Live snapshot · Training data through "+report.evaluation.test_end:"Recorded shift"));
     el("body").hidden=false;render(data);
     if(data.expires) expiry=setTimeout(()=>{el("body").hidden=true;load()},Math.max(0,data.expires*1000-Date.now()));
   }catch(e){
