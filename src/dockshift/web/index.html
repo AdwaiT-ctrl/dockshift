@@ -1,33 +1,118 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DockShift · Dublin</title>
-<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
-<body>
-<header><div class="bar"><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c8f66e"/><path d="M7 14h20l-6-6M29 22H9l6 6" stroke="#112e2b" stroke-width="3" fill="none"/></svg>DockShift</div><span>Dublin &nbsp; / &nbsp; Bike share</span><nav><a href="/v1/report">Run data</a><a href="/docs">API docs ↗</a></nav></div></header>
-<main><div class="row"><div><h1>Dispatch planner</h1><p id="subtitle">One-hour inventory forecast</p></div>
-<div class="tabs"><button id="replay" aria-pressed="true">Historical replay</button><button id="live" aria-pressed="false">Live feed</button></div></div>
-<p id="status" role="status">Connecting to the local worker…</p>
-<div id="body" hidden>
-<section class="controls">
-<label id="shiftbox">Decision time · UTC<select id="shift"></select></label>
-<label>Crews <output id="cv"></output><input type="range" id="crews" min="0" max="8" value="4"></label>
-<label>Bikes per crew <output id="lv"></output><input type="range" id="load" min="1" max="5" value="5"></label>
-<label>Transfer radius <output id="rv"></output><input type="range" id="radius" min=".25" max="3" step=".25" value="1.5"></label>
-<button id="reset">Reset</button>
-</section>
-<div class="grid"><section class="map">
-<div class="row"><h2>Station risk</h2><small id="coverage"></small></div>
-<svg id="plot" viewBox="0 0 700 390" role="group" aria-label="Dublin station locations and proposed bike transfers"></svg>
-<div id="legend"><span>Low risk</span><span>Empty</span><span>Full</span><span>Transfer</span></div>
-<div id="detail" aria-live="polite"></div>
-</section>
-<section class="jobs"><div class="row"><h2>Transfer list</h2><strong id="n"></strong></div>
-<p id="total"></p><div id="moves"></div><small id="why"></small></section></div>
-<section id="compare"><div class="row"><h2>One hour later</h2><strong id="delta"></strong></div>
-<p>Simulated shortage plus transfer penalties. Lower cost is better.</p><div id="bars"></div>
-<details><summary>How is this scored?</summary><p>Each bike or open dock short of three costs one point. Each move costs 0.04 points plus 0.20 per straight-line km and 0.05 per bike. The replay applies the proposed transfers to observed inventory one hour later and clips each count to usable capacity. The hindsight bound can see that future inventory. Historical operator moves remain in the data, so the replay cannot measure actual rides saved.</p></details></section>
-</div>
-<section id="study" hidden><h2 id="studytitle"></h2><p id="studytext"></p><div id="metrics"></div><small id="sample"></small></section>
-<footer>Data from <a href="https://data.smartdublin.ie/en/dataset/dublinbikes-api">Smart Dublin, Dublin City Council and JCDecaux</a> · CC BY · Planning simulation only. No work orders are sent.</footer>
-</main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DockShift · Dublin</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#c8f66e" />
+            <path
+              d="M7 14h20l-6-6M29 22H9l6 6"
+              stroke="#112e2b"
+              stroke-width="3"
+              fill="none"
+            /></svg
+          >DockShift
+        </div>
+        <span>Dublin &nbsp; / &nbsp; Bike share</span>
+        <nav><a href="/v1/report">Run data</a><a href="/docs">API docs ↗</a></nav>
+      </div>
+    </header>
+    <main>
+      <div class="row">
+        <div>
+          <h1>Dispatch planner</h1>
+          <p id="subtitle">One-hour inventory forecast</p>
+        </div>
+        <div class="tabs">
+          <button id="replay" aria-pressed="true">Historical replay</button
+          ><button id="live" aria-pressed="false">Live feed</button>
+        </div>
+      </div>
+      <p id="status" role="status">Connecting to the local worker…</p>
+      <div id="body" hidden>
+        <section class="controls">
+          <label id="shiftbox">Decision time · UTC<select id="shift"></select></label>
+          <label
+            >Crews <output id="cv"></output
+            ><input type="range" id="crews" min="0" max="8" value="4"
+          /></label>
+          <label
+            >Bikes per crew <output id="lv"></output
+            ><input type="range" id="load" min="1" max="5" value="5"
+          /></label>
+          <label
+            >Transfer radius <output id="rv"></output
+            ><input type="range" id="radius" min=".25" max="3" step=".25" value="1.5"
+          /></label>
+          <button id="reset">Reset</button>
+        </section>
+        <div class="grid">
+          <section class="map">
+            <div class="row">
+              <h2>Station risk</h2>
+              <small id="coverage"></small>
+            </div>
+            <svg
+              id="plot"
+              viewBox="0 0 700 390"
+              role="group"
+              aria-label="Dublin station locations and proposed bike transfers"
+            ></svg>
+            <div id="legend">
+              <span>Low risk</span><span>Empty</span><span>Full</span><span>Transfer</span>
+            </div>
+            <div id="detail" aria-live="polite"></div>
+          </section>
+          <section class="jobs">
+            <div class="row">
+              <h2>Transfer list</h2>
+              <strong id="n"></strong>
+            </div>
+            <p id="total"></p>
+            <div id="moves"></div>
+            <small id="why"></small>
+          </section>
+        </div>
+        <section id="compare">
+          <div class="row">
+            <h2>One hour later</h2>
+            <strong id="delta"></strong>
+          </div>
+          <p>Simulated shortage plus transfer penalties. Lower cost is better.</p>
+          <div id="bars"></div>
+          <details>
+            <summary>How is this scored?</summary>
+            <p>
+              Each bike or open dock short of three costs one point. Each move costs 0.04 points
+              plus 0.20 per straight-line km and 0.05 per bike. The replay applies the proposed
+              transfers to observed inventory one hour later and clips each count to usable
+              capacity. The hindsight bound can see that future inventory. Historical operator moves
+              remain in the data, so the replay cannot measure actual rides saved.
+            </p>
+          </details>
+        </section>
+      </div>
+      <section id="study" hidden>
+        <h2 id="studytitle"></h2>
+        <p id="studytext"></p>
+        <div id="metrics"></div>
+        <small id="sample"></small>
+      </section>
+      <footer>
+        Data from
+        <a href="https://data.smartdublin.ie/en/dataset/dublinbikes-api"
+          >Smart Dublin, Dublin City Council and JCDecaux</a
+        >
+        · CC BY · Planning simulation only. No work orders are sent.
+      </footer>
+    </main>
+  </body>
+</html>
