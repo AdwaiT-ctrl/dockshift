@@ -1,5 +1,7 @@
 # DockShift
 
+**[Open the live demo](https://adwait-ctrl.github.io/dockshift/)** · Replan a Dublin bike-share shift in your browser. No sign-in or installation required.
+
 [![Verification](https://github.com/AdwaiT-ctrl/dockshift/actions/workflows/ci.yml/badge.svg)](https://github.com/AdwaiT-ctrl/dockshift/actions/workflows/ci.yml)
 
 **Which bikes should four crews move before the next rush hour?** An empty station prevents rentals. A full one prevents returns. DockShift estimates both risks one hour ahead, then assigns transfers that protect the donor as well as the destination.
@@ -12,6 +14,16 @@ In a replay of **84 Dublin shifts**, the forecast policy beat a reactive dispatc
 
 ## Try a decision
 
+1. Pick a recorded shift and select a transfer. Match its number to the pickup on the map and follow the arrow to the delivery station. Hover over a station or tab into the map and use the arrow keys to compare predicted risk with recorded inventory.
+2. Reduce crews to zero. All assignments disappear. Raise the limit and shorten the radius to see the optimizer solve a different network.
+3. Compare costs against the reactive dispatcher and a hindsight bound. Switch to **Live feed** to check current operating coverage. The planner withholds live assignments when fewer than 50 stations qualify.
+
+On 10 June 2026 at 07:00 UTC, Blackhall Place had 29 bikes and just one open dock. Grangegorman Lower (North) had no bikes and 36 open docks. DockShift assigned three bikes between them over 0.82 km. Across all four assignments, simulated cost was 87.55 against 93.03 for the reactive policy.
+
+The [hosted planner](https://adwait-ctrl.github.io/dockshift/) uses [HiGHS WebAssembly](https://github.com/ERGO-Code/highs-js) to solve each scenario in a browser worker. The [deployment checks](https://github.com/AdwaiT-ctrl/dockshift/actions/workflows/pages.yml) compare all 588 published scenarios with the Python results. Historical replay uses the June 2026 holdout and remains available when the operator feed is stale. Live mode requests station data directly from the operator and uses the model trained through June 2026.
+
+## Run the full pipeline locally
+
 With Docker Engine, Compose v2 or later and Make installed, run the following commands. The first start downloads the image, packages and roughly 241 MB of station observations. No cloud account, API key, paid service or GPU is required.
 
 ```bash
@@ -21,12 +33,6 @@ make up
 ```
 
 The equivalent command without Make is `docker compose up --build -d --wait --wait-timeout 900`. Open the [planner](http://127.0.0.1:8088/) or [FastAPI explorer](http://127.0.0.1:8088/docs). Set `DOCKSHIFT_PORT=8090 make up` if port 8088 is occupied.
-
-1. Pick a recorded shift and select a transfer. Match its number to the pickup on the map and follow the arrow to the delivery station. Hover over a station or tab into the map and use the arrow keys to compare predicted risk with recorded inventory.
-2. Reduce crews to zero. All assignments disappear. Raise the limit and shorten the radius to see the optimizer solve a different network.
-3. Compare costs against the reactive dispatcher and a hindsight bound. Switch to **Live feed** to check current operating coverage. The planner withholds live assignments when fewer than 50 stations qualify.
-
-On 10 June 2026 at 07:00 UTC, Blackhall Place had 29 bikes and just one open dock. Grangegorman Lower (North) had no bikes and 36 open docks. DockShift assigned three bikes between them over 0.82 km. Across all four assignments, simulated cost was 87.55 against 93.03 for the reactive policy.
 
 ## From station reports to assignments
 
@@ -83,7 +89,7 @@ The estimated paired advantage over reactive dispatch was **1.865 points per shi
 
 **What the experiment measures.** Each replay applies an isolated transfer plan to the recorded state one hour later. Historical operator activity is already embedded in those counts. The experiment cannot establish causal effects on ridership, trips saved or field costs. Lines connect stations directly and exclude depot travel, traffic and loading time. A model trained on spring and summer data may behave differently in winter. The console shows the training cutoff.
 
-## API and operations
+## Local API and operations
 
 | Request | Purpose |
 | --- | --- |
