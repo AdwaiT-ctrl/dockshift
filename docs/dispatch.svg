@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 464" width="1140" height="464" role="img" aria-labelledby="title">
+<title id="title">DockShift replay in Dublin. Orange dots indicate risk of empty stations and blue dots indicate risk of full stations. Green arrows show transfer assignments.</title>
+<rect width="1140" height="464" rx="18" fill="#102e2c"/>
+<rect x="680" width="460" height="464" fill="#183d37" rx="18"/>
+<g font-family="Arial, sans-serif" fill="#effcf5">
+<text x="32" y="40" font-size="16" fill="#bad6ce" font-weight="700">DUBLIN   /   STATION RISK</text>
+<text x="422" y="40" font-size="16" fill="#bad6ce" font-weight="400">10 Jun 2026    ·    07:00 UTC</text>
+<path d="M37 62v335" stroke="#20443f"/>
+<path d="M91 62v335" stroke="#20443f"/>
+<path d="M145 62v335" stroke="#20443f"/>
+<path d="M199 62v335" stroke="#20443f"/>
+<path d="M253 62v335" stroke="#20443f"/>
+<path d="M307 62v335" stroke="#20443f"/>
+<path d="M361 62v335" stroke="#20443f"/>
+<path d="M415 62v335" stroke="#20443f"/>
+<path d="M469 62v335" stroke="#20443f"/>
+<path d="M523 62v335" stroke="#20443f"/>
+<path d="M577 62v335" stroke="#20443f"/>
+<path d="M631 62v335" stroke="#20443f"/>
+<path d="M30 67h620" stroke="#20443f"/>
+<path d="M30 121h620" stroke="#20443f"/>
+<path d="M30 175h620" stroke="#20443f"/>
+<path d="M30 229h620" stroke="#20443f"/>
+<path d="M30 283h620" stroke="#20443f"/>
+<path d="M30 337h620" stroke="#20443f"/>
+<path d="M30 391h620" stroke="#20443f"/>
+<circle cx="382.55" cy="270.18" r="4.89" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="348.75" cy="111.10" r="6.51" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="338.45" cy="167.22" r="5.72" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="319.76" cy="210.46" r="4.95" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="397.52" cy="372.83" r="5.00" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="336.88" cy="245.66" r="5.94" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="311.14" cy="245.16" r="6.42" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="469.19" cy="200.31" r="4.87" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="376.10" cy="249.03" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="356.77" cy="239.27" r="4.95" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="406.52" cy="336.79" r="4.88" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="338.92" cy="86.24" r="6.66" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="440.56" cy="318.90" r="5.35" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="377.34" cy="233.25" r="4.87" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="371.03" cy="124.12" r="5.54" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="444.35" cy="204.10" r="5.01" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="351.19" cy="271.44" r="5.24" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="363.57" cy="338.47" r="5.11" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="486.63" cy="332.69" r="5.44" fill="#6ccbf4" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="468.44" cy="314.76" r="5.71" fill="#6ccbf4" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="432.41" cy="257.96" r="5.00" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="429.83" cy="220.04" r="4.97" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="431.37" cy="196.33" r="5.05" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="395.58" cy="156.83" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="475.44" cy="288.83" r="5.04" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="447.20" cy="278.80" r="5.04" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="411.97" cy="267.07" r="4.84" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="406.02" cy="115.81" r="5.95" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="347.52" cy="218.16" r="5.14" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="365.77" cy="141.51" r="6.07" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="366.82" cy="169.74" r="5.11" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="454.93" cy="236.28" r="4.94" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="395.68" cy="188.97" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="367.43" cy="366.01" r="4.93" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="288.36" cy="202.26" r="5.05" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="420.22" cy="303.23" r="4.96" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="385.62" cy="304.65" r="4.89" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="441.54" cy="169.05" r="4.94" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="441.20" cy="355.98" r="5.62" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="357.67" cy="196.13" r="4.82" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="410.32" cy="355.63" r="5.37" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="288.45" cy="183.46" r="4.80" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="349.33" cy="379.00" r="5.31" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="395.76" cy="92.79" r="5.47" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="425.93" cy="164.38" r="5.21" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="484.41" cy="322.23" r="4.87" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="492.03" cy="201.38" r="4.89" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="511.87" cy="199.85" r="4.92" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="279.48" cy="176.75" r="4.88" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="369.38" cy="286.19" r="4.87" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="385.54" cy="291.97" r="5.02" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="394.01" cy="308.29" r="4.96" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="379.68" cy="319.44" r="4.96" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="393.27" cy="339.43" r="4.98" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="508.21" cy="299.71" r="4.90" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="494.79" cy="283.20" r="5.35" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="513.59" cy="287.34" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="389.17" cy="122.74" r="5.60" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="395.46" cy="82.45" r="5.43" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="378.17" cy="108.34" r="6.61" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="496.00" cy="218.96" r="4.93" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="477.16" cy="265.16" r="4.95" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="474.50" cy="227.24" r="4.88" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="526.29" cy="204.79" r="5.03" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="548.92" cy="207.97" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="572.28" cy="210.54" r="5.35" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="534.51" cy="238.15" r="5.12" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="525.26" cy="253.02" r="4.93" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="536.75" cy="296.45" r="4.85" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="351.39" cy="302.01" r="5.62" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="294.64" cy="248.31" r="5.33" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="306.23" cy="258.61" r="6.83" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="274.47" cy="240.41" r="6.24" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="233.24" cy="244.78" r="5.07" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="231.73" cy="256.43" r="6.67" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="352.83" cy="190.39" r="4.98" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="368.60" cy="79.00" r="6.15" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="363.97" cy="97.58" r="5.57" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="200.02" cy="265.85" r="4.82" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="174.60" cy="262.98" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="108.66" cy="272.32" r="5.30" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="156.46" cy="289.48" r="4.91" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="134.08" cy="291.78" r="4.83" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="206.89" cy="199.43" r="5.52" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="246.18" cy="204.41" r="5.64" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="267.84" cy="191.12" r="4.95" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="452.10" cy="327.56" r="4.82" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="556.70" cy="237.77" r="5.22" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="569.65" cy="261.10" r="5.21" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="203.13" cy="201.15" r="5.17" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="176.20" cy="213.18" r="6.52" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="170.93" cy="209.35" r="5.30" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="175.38" cy="240.34" r="6.17" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="127.28" cy="261.37" r="4.90" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="97.72" cy="258.26" r="5.29" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="416.41" cy="264.28" r="5.00" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="480.55" cy="212.84" r="5.00" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="205.47" cy="208.12" r="5.19" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="316.58" cy="176.14" r="5.28" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="341.05" cy="129.56" r="5.80" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="285.56" cy="132.24" r="5.96" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="287.10" cy="127.15" r="5.33" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="287.38" cy="119.30" r="7.39" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="275.63" cy="89.42" r="5.24" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="266.47" cy="87.12" r="4.89" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="300.78" cy="84.63" r="4.84" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="461.57" cy="145.61" r="5.01" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="315.32" cy="115.73" r="5.67" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="419.37" cy="111.64" r="6.98" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="448.16" cy="100.34" r="5.50" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="465.85" cy="293.39" r="4.86" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="467.41" cy="343.22" r="5.18" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="472.00" cy="130.44" r="4.97" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="323.73" cy="131.90" r="6.16" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<circle cx="566.87" cy="242.79" r="4.98" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<text x="708" y="43" font-size="26" fill="#ffffff" font-weight="700">Transfer list</text>
+<text x="708" y="70" font-size="16" fill="#bad6ce" font-weight="400">4 crews   /   12 bikes   /   one-hour horizon</text>
+<path d="M267.8 191.1L287.4 119.3" stroke="#c8f66e" stroke-width="3.5"/>
+<path d="M0 0L-14 6L-14 -6Z" fill="#c8f66e" transform="translate(287.4 119.3) rotate(-74.78)"/>
+<circle cx="267.84" cy="191.12" r="11.00" fill="#c8f66e" stroke="#102e2c" stroke-width="1.5"/>
+<text x="264" y="196" font-size="14" fill="#102e2c" font-weight="700">1</text>
+<text x="708" y="116" font-size="16" fill="#c8f66e" font-weight="700">01</text>
+<text x="749" y="116" font-size="17" fill="#ffffff" font-weight="700">Blackhall Place</text>
+<text x="749" y="141" font-size="16" fill="#bad6ce" font-weight="400">→  Grangegorman Lower (North)</text>
+<text x="1026" y="116" font-size="16" fill="#c8f66e" font-weight="700">3 bikes</text>
+<text x="1026" y="141" font-size="15" fill="#bad6ce" font-weight="400">0.82 km</text>
+<path d="M708 159h398" stroke="#32554f"/>
+<path d="M444.4 204.1L419.4 111.6" stroke="#c8f66e" stroke-width="3.5"/>
+<path d="M0 0L-14 6L-14 -6Z" fill="#c8f66e" transform="translate(419.4 111.6) rotate(-105.12)"/>
+<circle cx="444.35" cy="204.10" r="11.00" fill="#c8f66e" stroke="#102e2c" stroke-width="1.5"/>
+<text x="440" y="209" font-size="14" fill="#102e2c" font-weight="700">2</text>
+<text x="708" y="192" font-size="16" fill="#c8f66e" font-weight="700">02</text>
+<text x="749" y="192" font-size="17" fill="#ffffff" font-weight="700">Georges Quay</text>
+<text x="749" y="217" font-size="16" fill="#bad6ce" font-weight="400">→  Mountjoy Square East</text>
+<text x="1026" y="192" font-size="16" fill="#c8f66e" font-weight="700">3 bikes</text>
+<text x="1026" y="217" font-size="15" fill="#bad6ce" font-weight="400">1.06 km</text>
+<path d="M708 235h398" stroke="#32554f"/>
+<path d="M366.8 169.7L378.2 108.3" stroke="#c8f66e" stroke-width="3.5"/>
+<path d="M0 0L-14 6L-14 -6Z" fill="#c8f66e" transform="translate(378.2 108.3) rotate(-79.53)"/>
+<circle cx="366.82" cy="169.74" r="11.00" fill="#c8f66e" stroke="#102e2c" stroke-width="1.5"/>
+<text x="363" y="175" font-size="14" fill="#102e2c" font-weight="700">3</text>
+<text x="708" y="268" font-size="16" fill="#c8f66e" font-weight="700">03</text>
+<text x="749" y="268" font-size="17" fill="#ffffff" font-weight="700">Parnell Street</text>
+<text x="749" y="293" font-size="16" fill="#bad6ce" font-weight="400">→  Hardwicke Place</text>
+<text x="1026" y="268" font-size="16" fill="#c8f66e" font-weight="700">3 bikes</text>
+<text x="1026" y="293" font-size="15" fill="#bad6ce" font-weight="400">0.69 km</text>
+<path d="M708 311h398" stroke="#32554f"/>
+<path d="M367.4 366.0L306.2 258.6" stroke="#c8f66e" stroke-width="3.5"/>
+<path d="M0 0L-14 6L-14 -6Z" fill="#c8f66e" transform="translate(306.2 258.6) rotate(-119.68)"/>
+<circle cx="367.43" cy="366.01" r="11.00" fill="#c8f66e" stroke="#102e2c" stroke-width="1.5"/>
+<text x="363" y="371" font-size="14" fill="#102e2c" font-weight="700">4</text>
+<text x="708" y="344" font-size="16" fill="#c8f66e" font-weight="700">04</text>
+<text x="749" y="344" font-size="17" fill="#ffffff" font-weight="700">Lennox Street</text>
+<text x="749" y="369" font-size="16" fill="#bad6ce" font-weight="400">→  Francis Street</text>
+<text x="1026" y="344" font-size="16" fill="#c8f66e" font-weight="700">3 bikes</text>
+<text x="1026" y="369" font-size="15" fill="#bad6ce" font-weight="400">1.37 km</text>
+<path d="M708 387h398" stroke="#32554f"/>
+<circle cx="37.00" cy="430.00" r="6.00" fill="#81a39f" stroke="#102e2c" stroke-width="1.5"/>
+<text x="51" y="435" font-size="15" fill="#bad6ce" font-weight="400">Low risk</text>
+<circle cx="167.00" cy="430.00" r="6.00" fill="#ff9871" stroke="#102e2c" stroke-width="1.5"/>
+<text x="181" y="435" font-size="15" fill="#bad6ce" font-weight="400">Empty risk</text>
+<circle cx="311.00" cy="430.00" r="6.00" fill="#6ccbf4" stroke="#102e2c" stroke-width="1.5"/>
+<text x="325" y="435" font-size="15" fill="#bad6ce" font-weight="400">Full risk</text>
+<circle cx="440.00" cy="430.00" r="6.00" fill="#c8f66e" stroke="#102e2c" stroke-width="1.5"/>
+<text x="454" y="435" font-size="15" fill="#bad6ce" font-weight="400">Suggested move</text>
+<text x="708" y="433" font-size="15" fill="#bad6ce" font-weight="400">Source · Smart Dublin / JCDecaux · CC BY</text>
+</g></svg>
