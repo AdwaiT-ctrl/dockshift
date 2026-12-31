@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Both themes define data colors. A second color inversion obscures the plotted values. -->
+    <meta name="darkreader-lock" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>DockShift · Dublin</title>
     <link rel="stylesheet" href="/assets/style.css" />
@@ -11,7 +14,7 @@
     <header>
       <div class="bar">
         <div class="brand">
-          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
             <rect width="36" height="36" rx="10" fill="#c8f66e" />
             <path
               d="M7 14h20l-6-6M29 22H9l6 6"
@@ -21,8 +24,8 @@
             /></svg
           >DockShift
         </div>
-        <span>Dublin &nbsp; / &nbsp; Bike share</span>
-        <nav><a href="/v1/report">Run data</a><a href="/docs">API docs ↗</a></nav>
+        <span>Dublin bike share</span>
+        <nav><a href="/v1/report">Run data</a><a href="/docs">API docs</a></nav>
       </div>
     </header>
     <main>
@@ -31,25 +34,25 @@
           <h1>Dispatch planner</h1>
           <p id="subtitle">One-hour inventory forecast</p>
         </div>
-        <div class="tabs">
+        <div class="tabs" role="group" aria-label="Data source">
           <button id="replay" aria-pressed="true">Historical replay</button
           ><button id="live" aria-pressed="false">Live feed</button>
         </div>
       </div>
       <p id="status" role="status">Connecting to the local worker…</p>
       <div id="body" hidden>
-        <section class="controls">
-          <label id="shiftbox">Decision time · UTC<select id="shift"></select></label>
-          <label
-            >Crews <output id="cv"></output
+        <section class="controls" aria-label="Dispatch limits">
+          <label id="shiftbox">Decision time (UTC)<select id="shift"></select></label>
+          <label for="crews"
+            >Crews <span aria-hidden="true" id="cv"></span
             ><input type="range" id="crews" min="0" max="8" value="4"
           /></label>
-          <label
-            >Bikes per crew <output id="lv"></output
+          <label for="load"
+            >Bikes per crew <span aria-hidden="true" id="lv"></span
             ><input type="range" id="load" min="1" max="5" value="5"
           /></label>
-          <label
-            >Transfer radius <output id="rv"></output
+          <label for="radius"
+            >Transfer radius <span aria-hidden="true" id="rv"></span
             ><input type="range" id="radius" min=".25" max="3" step=".25" value="1.5"
           /></label>
           <button id="reset">Reset</button>
@@ -64,12 +67,12 @@
               id="plot"
               viewBox="0 0 700 390"
               role="group"
-              aria-label="Dublin station locations and proposed bike transfers"
+              aria-label="Dublin station locations and proposed bike transfers. Use arrow keys to inspect stations."
             ></svg>
             <div id="legend">
               <span>Low risk</span><span>Empty</span><span>Full</span><span>Transfer</span>
             </div>
-            <div id="detail" aria-live="polite"></div>
+            <div id="detail" aria-live="polite" aria-atomic="true"></div>
           </section>
           <section class="jobs">
             <div class="row">
@@ -78,12 +81,12 @@
             </div>
             <p id="total"></p>
             <div id="moves"></div>
-            <small id="why"></small>
+            <div id="why" aria-live="polite" aria-atomic="true"></div>
           </section>
         </div>
         <section id="compare">
           <div class="row">
-            <h2>One hour later</h2>
+            <h2>Cost one hour later</h2>
             <strong id="delta"></strong>
           </div>
           <p>Simulated shortage plus transfer penalties. Lower cost is better.</p>

@@ -22,7 +22,7 @@ make up
 
 The equivalent command without Make is `docker compose up --build -d --wait --wait-timeout 900`. Open the [planner](http://127.0.0.1:8088/) or [FastAPI explorer](http://127.0.0.1:8088/docs). Set `DOCKSHIFT_PORT=8090 make up` if port 8088 is occupied.
 
-1. Pick a recorded shift and select a transfer. Hover over a station or focus it with the keyboard to compare predicted risk with later inventory.
+1. Pick a recorded shift and select a transfer. Match its number to the pickup on the map and follow the arrow to the delivery station. Hover over a station or tab into the map and use the arrow keys to compare predicted risk with recorded inventory.
 2. Reduce crews to zero. All assignments disappear. Raise the limit and shorten the radius to see the optimizer solve a different network.
 3. Compare costs against the reactive dispatcher and a hindsight bound. Switch to **Live feed** to check current operating coverage. The planner withholds live assignments when fewer than 50 stations qualify.
 

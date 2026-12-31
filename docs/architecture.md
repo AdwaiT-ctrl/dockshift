@@ -93,3 +93,7 @@ PY
 ```
 
 When publishing a new benchmark, run `PYTHONPATH=src uv run --locked python scripts/audit.py` from a native online training directory with the matching manifest under `state/bronze/`. Run `uv run --locked python scripts/figure.py` to redraw the first-shift diagram. Check changes to the evidence files, attribution, time window, costs and interpretation before committing.
+
+## Interface design
+
+The dashboard design follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

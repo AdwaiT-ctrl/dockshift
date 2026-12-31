@@ -14,8 +14,13 @@ const label = (tick) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-const nameOf = (s) => s.name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+const nameOf = (s) =>
+  s.name
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/(['’])S\b/g, "$1s");
 let mode = "replay",
+  selectedRoute,
   report,
   sequence = 0,
   expiry,
@@ -25,10 +30,20 @@ async function get(url) {
   if (!r.ok) throw new Error((await r.json()).detail || "Service unavailable");
   return r.json();
 }
+function part(tag, content) {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  return node;
+}
 function settings() {
   text("cv", el("crews").value);
   text("lv", el("load").value);
   text("rv", el("radius").value + " km");
+  el("radius").setAttribute("aria-valuetext", el("rv").textContent);
+  for (const control of document.querySelectorAll("input[type=range]")) {
+    const fraction = (control.valueAsNumber - control.min) / (control.max - control.min);
+    control.style.setProperty("--progress", pct(fraction));
+  }
 }
 function stationMap(data, active) {
   const svg = el("plot"),
@@ -53,12 +68,19 @@ function stationMap(data, active) {
     return node;
   };
   svg.replaceChildren();
+  const selected = moves[active];
+  const target = selected?.to_id ?? stations[0].id;
+  const dots = [];
   for (let x = 30; x < 700; x += 64)
-    draw("path", { d: "M" + x + " 0 v390", stroke: "#92b5ac", opacity: 0.16 });
+    draw("path", { d: "M" + x + " 0 v390", stroke: "#92b5ac", opacity: 0.1 });
   for (let y = 34; y < 390; y += 64)
-    draw("path", { d: "M0 " + y + " h700", stroke: "#92b5ac", opacity: 0.16 });
-  draw("text", { x: 18, y: 25, fill: "#a8c6bf", "font-size": 13 }, "DUBLIN   /   IE");
-  draw("text", { x: 659, y: 25, fill: "#a8c6bf", "font-size": 14 }, "N ↑");
+    draw("path", { d: "M0 " + y + " h700", stroke: "#92b5ac", opacity: 0.1 });
+  draw(
+    "text",
+    { x: 18, y: 28, fill: "#cedcd6", "font-size": 15 },
+    selected ? "Transfer " + (active + 1) + " · " + fmt(selected.km, 2) + " km" : "Dublin",
+  );
+  draw("text", { x: 680, y: 28, "text-anchor": "end", fill: "#a8c6bf", "font-size": 14 }, "N ↑");
   draw("path", {
     d: "M18 365v5 h" + scale / 111.2 + " v-5",
     stroke: "#b2ccc3",
@@ -66,37 +88,75 @@ function stationMap(data, active) {
     fill: "none",
   });
   draw("text", { x: 18, y: 358, fill: "#b2ccc3", "font-size": 12 }, "1 km");
-  function inspect(s) {
-    const b = document.createElement("b");
-    b.textContent = nameOf(s) + " · " + s.bikes + " bikes / " + s.docks + " open docks";
-    el("detail").replaceChildren(
-      b,
-      "In 60 min · " +
-        pct(s.empty) +
-        " empty risk · " +
-        pct(s.full) +
-        " full risk" +
-        (data.mode === "replay"
-          ? " · Recorded " + s.future_bikes + " bikes / " + s.future_docks + " docks"
-          : ""),
+  let inspected;
+  function inspect(s, dot) {
+    inspected?.classList.remove("inspected");
+    inspected = dot;
+    dot.classList.add("inspected");
+    const station = part("div", "");
+    station.append(
+      part("b", nameOf(s)),
+      part("span", s.bikes + " bikes · " + s.docks + " open docks"),
     );
+    const risk = part("div", "");
+    risk.append(
+      part("b", "Risk in 60 min"),
+      part("span", pct(s.empty) + " empty · " + pct(s.full) + " full"),
+    );
+    el("detail").replaceChildren(station, risk);
+    if (data.mode === "replay") {
+      const actual = part("div", "");
+      actual.append(
+        part("b", "Recorded after 60 min"),
+        part("span", s.future_bikes + " bikes · " + s.future_docks + " open docks"),
+      );
+      el("detail").append(actual);
+    }
   }
-  for (const s of stations) {
+  // Keep a single tab stop even when the network has hundreds of stations.
+  let current = stations.findIndex((s) => s.id === target);
+  stations.forEach((s, index) => {
     const [cx, cy] = pos.get(s.id),
       r = Math.max(s.full, s.empty);
     const dot = draw("circle", {
       cx,
       cy,
       r: 4 + 4 * r,
-      fill: r < 0.2 ? "#7b9e97" : s.empty > s.full ? "#ff9871" : "#6ccbf4",
+      fill: r < 0.2 ? "#87a49d" : s.empty > s.full ? "#ff9871" : "#6ccbf4",
       stroke: "#102e2c",
       "stroke-width": 1.3,
-      tabindex: 0,
+      tabindex: index === current ? 0 : -1,
       role: "button",
-      "aria-label": s.name,
+      "aria-label": nameOf(s),
     });
-    for (const ev of ["focus", "pointerenter", "click"]) dot.addEventListener(ev, () => inspect(s));
-  }
+    dots.push(dot);
+    dot.onpointerenter = () => inspect(s, dot);
+    dot.onfocus = dot.onclick = () => {
+      dots[current].setAttribute("tabindex", -1);
+      dot.setAttribute("tabindex", 0);
+      current = index;
+      inspect(s, dot);
+    };
+    dot.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        inspect(s, dot);
+        return;
+      }
+      const keys = {
+        ArrowLeft: index - 1,
+        ArrowUp: index - 1,
+        ArrowRight: index + 1,
+        ArrowDown: index + 1,
+        Home: 0,
+        End: dots.length - 1,
+      };
+      if (Object.hasOwn(keys, e.key)) {
+        e.preventDefault();
+        dots[(keys[e.key] + dots.length) % dots.length].focus();
+      }
+    };
+  });
   const ordered = moves
     .map((m, i) => [m, i])
     .sort((a, b) => Number(a[1] === active) - Number(b[1] === active));
@@ -104,7 +164,19 @@ function stationMap(data, active) {
     const [x, y] = pos.get(m.from_id),
       [u, v] = pos.get(m.to_id),
       a = Math.atan2(v - y, u - x);
-    const color = i === active ? "#e1ff94" : "#a6d769";
+    const chosen = i === active;
+    const color = chosen ? "#d0ff79" : "#c0d5be";
+    if (chosen) {
+      draw("circle", {
+        cx: u,
+        cy: v,
+        r: 13,
+        stroke: color,
+        "stroke-width": 2.5,
+        fill: "none",
+        "pointer-events": "none",
+      });
+    }
     draw("line", {
       x1: x,
       y1: y,
@@ -120,7 +192,7 @@ function stationMap(data, active) {
       x2: u,
       y2: v,
       stroke: color,
-      "stroke-width": i === active ? 4 : 2.5,
+      "stroke-width": chosen ? 4 : 2.5,
       "pointer-events": "none",
     });
     draw("path", {
@@ -132,7 +204,8 @@ function stationMap(data, active) {
     draw("circle", {
       cx: x,
       cy: y,
-      r: 11,
+      class: "origin",
+      r: chosen ? 14 : 11,
       fill: color,
       stroke: "#102e2c",
       "stroke-width": 2,
@@ -142,78 +215,109 @@ function stationMap(data, active) {
       "text",
       {
         x,
-        y: y + 4.5,
+        y,
+        "dominant-baseline": "central",
         fill: "#102e2c",
-        "font-size": 13,
-        "font-weight": 700,
+        "font-size": chosen ? 16 : 14,
+        "font-weight": 600,
         "text-anchor": "middle",
         "pointer-events": "none",
       },
       i + 1,
     );
   }
-  inspect(moves.length ? stations.find((s) => s.id === moves[active].to_id) : stations[0]);
+  inspect(stations[current], dots[current]);
 }
 function render(data) {
   const { plan, stations, scores } = data;
   const names = new Map(stations.map((s) => [s.id, nameOf(s)]));
-  text("coverage", stations.length + " stations · " + plan.candidates + " viable pairs");
+  text(
+    "coverage",
+    stations.length + " stations · " + plan.candidates.toLocaleString("en-GB") + " viable pairs",
+  );
   text("n", plan.moves.length + (plan.moves.length === 1 ? " crew used" : " crews used"));
+  const bikes = plan.moves.reduce((sum, m) => sum + m.bikes, 0);
+  const km = plan.moves.reduce((sum, m) => sum + m.km, 0);
   text(
     "total",
-    plan.moves.reduce((a, m) => a + m.bikes, 0) +
-      " bikes · " +
-      fmt(
-        plan.moves.reduce((a, m) => a + m.km, 0),
-        2,
-      ) +
-      " km · straight-line transfers",
+    bikes + (bikes === 1 ? " bike" : " bikes") + " · " + fmt(km, 2) + " km straight-line distance",
   );
   const list = el("moves");
   list.replaceChildren();
   const choose = (i) => {
     const m = plan.moves[i];
+    selectedRoute = m;
     [...list.children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-    text(
-      "why",
-      m
-        ? "Transfer " +
-            (i + 1) +
-            " · Predicted shortage reduction at pickup " +
-            fmt(m.pickup_gain, 2) +
-            " and delivery " +
-            fmt(m.delivery_gain, 2) +
-            ". After " +
-            fmt(m.cost, 2) +
-            " cost, expected net gain is " +
-            fmt(m.net, 2) +
-            " points."
-        : plan.limits.crews === 0
+    if (m) {
+      const values = part("div", "");
+      values.className = "gain";
+      for (const [name, value] of [
+        ["Pickup", m.pickup_gain],
+        ["Delivery", m.delivery_gain],
+        ["Cost", m.cost],
+        ["Net gain", m.net],
+      ]) {
+        const item = part("div", name);
+        item.append(part("b", fmt(value, 2)));
+        values.append(item);
+      }
+      el("why").replaceChildren(
+        part("b", "Transfer " + (i + 1) + " · Expected shortage reduction in points"),
+        values,
+      );
+    } else {
+      text(
+        "why",
+        plan.limits.crews === 0
           ? "No crews available. Increase the crew limit to assign a transfer."
-          : "No positive-gain transfers within the selected limits.",
-    );
+          : "No transfers reduce expected cost within these limits.",
+      );
+    }
     stationMap(data, i);
   };
   plan.moves.forEach((m, i) => {
     const btn = document.createElement("button");
     btn.className = "trip";
-    const id = document.createElement("i"),
-      route = document.createElement("span"),
-      km = document.createElement("small"),
-      qty = document.createElement("b");
-    id.textContent = i + 1;
-    route.textContent = names.get(m.from_id) + " → " + names.get(m.to_id);
-    qty.textContent = m.bikes + (m.bikes === 1 ? " bike" : " bikes");
-    km.textContent = fmt(m.km, 2) + " km";
-    qty.append(km);
-    btn.append(id, route, qty);
+    const pickup = names.get(m.from_id),
+      delivery = names.get(m.to_id);
+    const route = part("span", "");
+    route.append(part("span", pickup), part("span", delivery));
+    const qty = part("b", m.bikes + (m.bikes === 1 ? " bike" : " bikes"));
+    const distance = fmt(m.km, 2) + " km";
+    btn.setAttribute(
+      "aria-label",
+      "Transfer " +
+        (i + 1) +
+        " from " +
+        pickup +
+        " to " +
+        delivery +
+        ", " +
+        qty.textContent +
+        ", " +
+        distance,
+    );
+    qty.append(part("small", distance));
+    btn.append(part("i", i + 1), route, qty);
     btn.onclick = () => choose(i);
     list.append(btn);
   });
-  choose(0);
+  const previous = plan.moves.findIndex(
+    (m) => m.from_id === selectedRoute?.from_id && m.to_id === selectedRoute?.to_id,
+  );
+  choose(Math.max(0, previous));
+  // Keep the selection visible after a plan refresh without scrolling the page.
+  const chosen = list.querySelector('[aria-pressed="true"]');
+  if (chosen) {
+    const container = list.getBoundingClientRect(),
+      item = chosen.getBoundingClientRect();
+    if (item.bottom > container.bottom) list.scrollTop += item.bottom - container.bottom;
+    else if (item.top < container.top) list.scrollTop -= container.top - item.top;
+  }
   el("compare").hidden = !scores;
   if (scores) {
     const diff = scores.reactive.cost - scores.forecast.cost;
+    el("delta").classList.toggle("worse", diff <= -0.005);
     text(
       "delta",
       Math.abs(diff) < 0.005
@@ -241,8 +345,13 @@ function render(data) {
     }
   }
 }
+function scheduleRefresh(delay) {
+  clearTimeout(timer);
+  timer = setTimeout(load, delay);
+}
 async function solve() {
   const gen = ++sequence;
+  clearTimeout(timer);
   clearTimeout(expiry);
   settings();
   for (const id of ["replay", "live"]) el(id).setAttribute("aria-pressed", String(id === mode));
@@ -287,12 +396,17 @@ async function solve() {
             " stations passed checks at last refresh. At least 50 are required."
           : ""),
     );
+  } finally {
+    if (gen === sequence) scheduleRefresh(120000);
   }
 }
 async function load() {
+  const gen = ++sequence;
   clearTimeout(timer);
   try {
-    report = await get("/v1/report");
+    const latest = await get("/v1/report");
+    if (gen !== sequence) return;
+    report = latest;
     const { evaluation: v, replay: s, quality: q } = report;
     const before = el("shift").value;
     el("shift").replaceChildren(...s.results.map((r, i) => new Option(label(r.tick), i)));
@@ -337,19 +451,32 @@ async function load() {
     el("study").hidden = false;
     await solve();
   } catch (e) {
+    if (gen !== sequence) return;
     text("status", e.message + ". Checking again shortly.");
     el("body").hidden = true;
+    scheduleRefresh(15000);
   }
-  timer = setTimeout(load, report ? 120000 : 15000);
 }
 for (const id of ["live", "replay"])
   el(id).onclick = () => {
+    if (mode === id && !el("body").hidden) return;
+    clearTimeout(expiry);
     mode = id;
+    selectedRoute = undefined;
+    for (const key of ["replay", "live"])
+      el(key).setAttribute("aria-pressed", String(key === mode));
+    text(
+      "status",
+      id === "live" ? "Checking live station coverage…" : "Loading historical replay…",
+    );
     el("body").hidden = true;
     load();
   };
 for (const id of ["shift", "crews", "load", "radius"]) {
-  el(id).onchange = solve;
+  el(id).onchange = () => {
+    if (id === "shift") selectedRoute = undefined;
+    solve();
+  };
   el(id).oninput = settings;
 }
 el("reset").onclick = () => {
