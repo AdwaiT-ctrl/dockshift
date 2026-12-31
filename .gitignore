@@ -1,0 +1,15 @@
+.venv/
+.env*
+*.py[cod]
+__pycache__/
+.coverage*
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+state/
+mlruns/
+*.duckdb*
+*.db*
+*.egg-info/
+build/
+dist/
