@@ -1,0 +1,36 @@
+name: dockshift
+services:
+  worker:
+    image: dockshift:local
+    build: .
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json; json.load(open('/state/report.json'))"]
+      start_period: 800s
+      interval: 15s
+      timeout: 5s
+  api:
+    image: dockshift:local
+    pull_policy: never
+    command: ["uvicorn", "dockshift.api:app", "--host", "0.0.0.0", "--port", "8088"]
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      worker:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${DOCKSHIFT_PORT:-8088}:8088"
+    volumes:
+      - state:/state:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8088/health',timeout=3)"]
+      start_period: 800s
+      interval: 15s
+      timeout: 5s
+volumes:
+  state:
